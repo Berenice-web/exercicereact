@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau des Températures</title>
+  <!-- Lien vers Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 flex flex-col items-center min-h-screen p-8">
+
+  <h2 class="text-2xl font-semibold text-blue-300 mb-6">
+    Températures du jour
+  </h2>
+
+  <!-- Zone où les données s'afficheront -->
+  <div id="table-container" class="text-lg text-center">Chargement...</div>
+
+  <script>
+    // État simulé : data et loading
+    let loading = true;
+    let data = [];
+
+    const container = document.getElementById("table-container");
+
+    // Simule le chargement avec setTimeout (1 seconde)
+    setTimeout(() => {
+      // Données simulées
+      data = [
+        { time: "08:00", temperature: 14 },
+        { time: "10:00", temperature: 18 },
+        { time: "12:00", temperature: 22 },
+        { time: "14:00", temperature: 25 },
+        { time: "16:00", temperature: 23 },
+        { time: "18:00", temperature: 19 },
+      ];
+
+      loading = false;
+      renderTable(); // Affiche le tableau une fois les données chargées
+    }, 1000);
+
+    // Fonction d'affichage du tableau
+    function renderTable() {
+      if (loading) {
+        container.textContent = "Chargement...";
+        return;
+      }
+
+      let tableHTML = `
+        <table class="w-full max-w-md border-collapse text-left rounded-lg overflow-hidden shadow-lg">
+          <thead>
+            <tr class="bg-gray-800 text-blue-200">
+              <th class="py-2 px-4">Heure</th>
+              <th class="py-2 px-4">Température (°C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data
+              .map(
+                (entry, index) => `
+              <tr class="${index % 2 === 0 ? "bg-gray-700" : "bg-gray-800"} hover:bg-gray-600 transition">
+                <td class="py-2 px-4">${entry.time}</td>
+                <td class="py-2 px-4">${entry.temperature}°C</td>
+              </tr>
+            `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = tableHTML;
+    }
+  </script>
+</body>
+</html>

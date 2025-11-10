@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation useEffect en JS</title>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <h2>useEffect</h2>
+  
+  <p>
+    État actuel : 
+    <span id="state" class="inactive">Inactif</span>
+  </p>
+
+  <p>
+    L'effet a été déclenché <span id="counter">0</span> fois.
+  </p>
+
+  <button id="toggle">Activer</button>
+
+  <script>
+    
+    let isActive = false;
+    let counter = 0;
+
+    const stateDisplay = document.getElementById("state");
+    const counterDisplay = document.getElementById("counter");
+    const button = document.getElementById("toggle");
+
+    function onIsActiveChange() {
+      counter++;
+      counterDisplay.textContent = counter;
+      console.log("Effet déclenché, compteur :", counter);
+    }
+
+    button.addEventListener("click", () => {
+
+      isActive = !isActive;
+
+      onIsActiveChange();
+
+      
+      if (isActive) {
+        stateDisplay.textContent = "Actif";
+        stateDisplay.className = "active";
+        button.textContent = "Désactiver";
+      } else {
+        stateDisplay.textContent = "Inactif";
+        stateDisplay.className = "inactive";
+        button.textContent = "Activer";
+      }
+    });
+  </script>
+</body>
+</html>
